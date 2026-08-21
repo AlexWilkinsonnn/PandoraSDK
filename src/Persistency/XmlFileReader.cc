@@ -588,6 +588,11 @@ StatusCode XmlFileReader::ReadCaloHit()
 
     try
     {
+        unsigned int hitTypeInput(0);
+        PANDORA_THROW_RESULT_IF(STATUS_CODE_SUCCESS, !=, this->ReadVariable("HitType", hitTypeInput));
+        const HitType hitType(static_cast<HitType>(hitTypeInput));
+        pParameters->m_hitType = hitType;
+
         PANDORA_THROW_RESULT_IF(STATUS_CODE_SUCCESS, !=, m_pCaloHitFactory->Read(*pParameters, *this));
 
         unsigned int cellGeometryInput(0);
@@ -617,9 +622,6 @@ StatusCode XmlFileReader::ReadCaloHit()
         PANDORA_THROW_RESULT_IF(STATUS_CODE_SUCCESS, !=, this->ReadVariable("HadronicEnergy", hadronicEnergy));
         bool isDigital(false);
         PANDORA_THROW_RESULT_IF(STATUS_CODE_SUCCESS, !=, this->ReadVariable("IsDigital", isDigital));
-        unsigned int hitTypeInput(0);
-        PANDORA_THROW_RESULT_IF(STATUS_CODE_SUCCESS, !=, this->ReadVariable("HitType", hitTypeInput));
-        const HitType hitType(static_cast<HitType>(hitTypeInput));
         unsigned int hitRegionInput(0);
         PANDORA_THROW_RESULT_IF(STATUS_CODE_SUCCESS, !=, this->ReadVariable("HitRegion", hitRegionInput));
         const HitRegion hitRegion(static_cast<HitRegion>(hitRegionInput));
@@ -649,7 +651,6 @@ StatusCode XmlFileReader::ReadCaloHit()
         pParameters->m_electromagneticEnergy = electromagneticEnergy;
         pParameters->m_hadronicEnergy = hadronicEnergy;
         pParameters->m_isDigital = isDigital;
-        pParameters->m_hitType = hitType;
         pParameters->m_hitRegion = hitRegion;
         pParameters->m_layer = layer;
         pParameters->m_isInOuterSamplingLayer = isInOuterSamplingLayer;

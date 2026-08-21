@@ -606,6 +606,10 @@ StatusCode BinaryFileReader::ReadCaloHit(bool checkComponentId)
 
     try
     {
+        HitType hitType(ECAL);
+        PANDORA_THROW_RESULT_IF(STATUS_CODE_SUCCESS, !=, this->ReadVariable(hitType));
+        pParameters->m_hitType = hitType;
+
         PANDORA_THROW_RESULT_IF(STATUS_CODE_SUCCESS, !=, m_pCaloHitFactory->Read(*pParameters, *this));
 
         CellGeometry cellGeometry(RECTANGULAR);
@@ -634,8 +638,6 @@ StatusCode BinaryFileReader::ReadCaloHit(bool checkComponentId)
         PANDORA_THROW_RESULT_IF(STATUS_CODE_SUCCESS, !=, this->ReadVariable(hadronicEnergy));
         bool isDigital(false);
         PANDORA_THROW_RESULT_IF(STATUS_CODE_SUCCESS, !=, this->ReadVariable(isDigital));
-        HitType hitType(ECAL);
-        PANDORA_THROW_RESULT_IF(STATUS_CODE_SUCCESS, !=, this->ReadVariable(hitType));
         HitRegion hitRegion(BARREL);
         PANDORA_THROW_RESULT_IF(STATUS_CODE_SUCCESS, !=, this->ReadVariable(hitRegion));
         unsigned int layer(0);
@@ -664,7 +666,6 @@ StatusCode BinaryFileReader::ReadCaloHit(bool checkComponentId)
         pParameters->m_electromagneticEnergy = electromagneticEnergy;
         pParameters->m_hadronicEnergy = hadronicEnergy;
         pParameters->m_isDigital = isDigital;
-        pParameters->m_hitType = hitType;
         pParameters->m_hitRegion = hitRegion;
         pParameters->m_layer = layer;
         pParameters->m_isInOuterSamplingLayer = isInOuterSamplingLayer;
